@@ -6,7 +6,7 @@ PVS is a local-first, AI-ready video production engine for music videos, commerc
 
 ## Status
 
-Early foundation: a Go CLI, versioned JSON edit plans and a managed SQLite workspace. PVS probes local media, imports and deduplicates assets, saves projects, and renders ordered video cuts to H.264 MP4 with an optional supplied soundtrack. It does **not** yet contain an AI editor, beat detection, web interface, thumbnails or timeline interchange. See [roadmap](docs/roadmap.md).
+Early foundation: a Go CLI, versioned JSON edit plans and a managed SQLite workspace. PVS probes local media, imports and deduplicates assets, saves projects, and renders ordered video cuts to H.264 MP4 with an optional supplied soundtrack. A local browser interface supports media imports, thumbnails, asset previews and saved-project inspection. It does **not** yet contain an AI editor, beat detection, visual timeline editing or timeline interchange. See [roadmap](docs/roadmap.md).
 
 ## Run on Linux
 
@@ -72,6 +72,21 @@ Each import returns JSON with a SHA-256 `id`, a workspace-relative `path` (such 
 - The original sources remain unchanged. Imports are copied, hashed and staged before atomic publication. Rendering re-checks hashes and will refuse corrupt or missing managed files. An interrupted import can leave an unreferenced file which a future identical import can adopt.
 - `show` emits a v1 manifest; redirect it to a JSON file inside the workspace to reuse with the original standalone CLI. The standalone `probe`, `validate` and `render` commands still work unchanged.
 - Back up the entire workspace directory (including `pvs.sqlite` and `assets/`) while the application is idle. Treat it as local trusted data; never commit it to version control. Asset deletion, version history and multi-user access are intentionally deferred.
+
+
+## Local browser interface
+
+```sh
+./bin/pvs serve ./workspace
+# Open http://127.0.0.1:8787 in your browser.
+# Optional alternate port: ./bin/pvs serve ./workspace 8790
+```
+
+Import a video or audio file (up to 2 GiB per browser upload), search and filter the media library, preview supported formats, and inspect saved clip sequences. The interface creates JPEG video thumbnails on demand in `thumbnails/v1/`; this cache is disposable. Media playback depends on browser codec support.
+
+The web interface is intentionally **local-only**: it binds to 127.0.0.1, checks the expected Host and upload origin, and protects imports with a per-process CSRF token. It has no remote-access or multi-user authentication features. Run the native CLI for this initial web interface; the existing isolated Compose runner remains for command-line jobs only. Do not expose it through a reverse proxy.
+
+Project creation, editing and rendering still use the CLI. To create a project visible in the web interface, import assets, use the returned managed paths in a manifest, then run `pvs workspace ./workspace save <id> project.json`.
 
 ## Container
 

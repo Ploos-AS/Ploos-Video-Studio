@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/Ploos-AS/Ploos-Video-Studio/internal/studio"
@@ -84,6 +85,16 @@ func (s *Store) Import(ctx context.Context, source string) (Asset, error) {
 		return Asset{}, err
 	}
 	defer in.Close()
+	return s.ImportReader(ctx, filepath.Base(src), in)
+}
+
+// ImportReader stages a media stream (for example a browser upload) without
+// needing to copy it through an additional temporary source file.
+func (s *Store) ImportReader(ctx context.Context, name string, in io.Reader) (Asset, error) {
+	name = filepath.Base(strings.ReplaceAll(name, "\\", "/"))
+	if name == "." || name == "/" || strings.TrimSpace(name) == "" || len(name) > 255 || strings.ContainsRune(name, 0) {
+		return Asset{}, fmt.Errorf("invalid media filename")
+	}
 	// Stage within the asset directory so final publication is atomic.
 	tmp, err := os.CreateTemp(filepath.Join(s.root, "assets"), ".import-*")
 	if err != nil {
@@ -139,7 +150,7 @@ func (s *Store) Import(ctx context.Context, source string) (Asset, error) {
 	_, err = s.db.ExecContext(ctx, `INSERT INTO assets
 		(id, path, original_name, size_bytes, has_video, has_audio, media_json, created_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`,
-		id, relative, filepath.Base(src), n, video, audio, string(metadata), now())
+		id, relative, name, n, video, audio, string(metadata), now())
 	if err != nil {
 		return Asset{}, err
 	}
