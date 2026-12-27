@@ -10,8 +10,8 @@
 
 ## Milestones
 
-1. **Rendering foundation**: schema, FFprobe inventory, precise ordered cuts, audio bed, portrait and landscape output, reproducible CI. Current implementation is the first slice; asset inventory persistence is still pending.
-2. **Project and asset management**: SQLite, project CRUD, relative asset IDs, thumbnails, asset import and local web UI. Portability and source migration.
+1. **Rendering foundation**: schema, FFprobe inventory, precise ordered cuts, audio bed, portrait and landscape output, reproducible CI. Implemented.
+2. **Project and asset management**: SQLite, named project create/update/read/list, content-addressed asset import, stream metadata and saved-project rendering are implemented. Next: thumbnails, local web UI, safe deletion, project history and portability workflows.
 3. **Music-driven editing**: BPM/onset/beat analysis, reviewable beat grid, shot pacing, lyric/section markers and duration-aware planning. Keep the original supplied music intact by default. Add optional transitions, image scenes and source audio mixing.
 4. **AI director**: structured scene metadata, character and brand tags, constraint-validated edit proposals, plan preview and approval. Provider adapters and MCP tools.
 5. **Commercial workflows**: brand kits, intro/outro, safe-area overlays, reusable campaign templates, batch versions, Ploos Asset Studio/Character Studio/Mockup Studio integrations.

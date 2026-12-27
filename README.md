@@ -6,11 +6,11 @@ PVS is a local-first, AI-ready video production engine for music videos, commerc
 
 ## Status
 
-Early foundation: a Go CLI and versioned JSON edit plan. It probes existing local media, validates a project and renders ordered video cuts to H.264 MP4, optionally using a supplied soundtrack. It does **not** yet contain an AI editor, database, beat detection, web interface or timeline interchange. See [roadmap](docs/roadmap.md).
+Early foundation: a Go CLI, versioned JSON edit plans and a managed SQLite workspace. PVS probes local media, imports and deduplicates assets, saves projects, and renders ordered video cuts to H.264 MP4 with an optional supplied soundtrack. It does **not** yet contain an AI editor, beat detection, web interface, thumbnails or timeline interchange. See [roadmap](docs/roadmap.md).
 
 ## Run on Linux
 
-Install Go 1.23 or newer plus FFmpeg and FFprobe (with libx264). On Ubuntu, install FFmpeg via `sudo apt install ffmpeg`; use a supported Go distribution if your distro's Go is older.
+Install Go 1.26 or newer plus FFmpeg and FFprobe (with libx264). On Ubuntu, install FFmpeg via `sudo apt install ffmpeg`; use a supported Go distribution if your distro's Go is older.
 
 ```sh
 go build -o bin/pvs ./cmd/pvs
@@ -45,6 +45,34 @@ go build -o bin/pvs ./cmd/pvs
 - Rendering is non-destructive, creates temporary segments beside the output, then publishes only a verified result. An out-of-range clip fails instead of silently extending it. Current implementation decodes from the beginning of each source; long source files may be slow.
 - Local trusted media only. This CLI is not a multi-tenant or untrusted-media service. No cloud access or AI account is required.
 
+
+## Managed workspaces
+
+For recurring productions, keep source media and edit plans in a reusable workspace. SQLite holds metadata and the named projects; video/audio bytes stay in the local `assets/` directory.
+
+```sh
+./bin/pvs workspace ./workspace init
+./bin/pvs workspace ./workspace import /path/to/intro.mp4
+./bin/pvs workspace ./workspace import /path/to/pawsec.mp4
+./bin/pvs workspace ./workspace import /path/to/song.wav
+./bin/pvs workspace ./workspace assets
+```
+
+Each import returns JSON with a SHA-256 `id`, a workspace-relative `path` (such as `assets/<64-character digest>`), the original filename and FFprobe metadata. Use the returned paths in the v1 manifest's `clips[].path` and optional `soundtrack` fields. Managed paths have no extensions; FFmpeg probes the actual file format. Only time-based video/audio assets with a known positive duration are supported for now (not still images). Re-importing identical bytes returns the first asset record and does not duplicate the file.
+
+```sh
+./bin/pvs workspace ./workspace save welcome project.json
+./bin/pvs workspace ./workspace projects
+./bin/pvs workspace ./workspace show welcome
+./bin/pvs workspace ./workspace render welcome output.mp4
+```
+
+- Project IDs are 1–80 ASCII letters/digits/underscores/hyphens, beginning with a letter or digit. Saving the same ID explicitly replaces its edit plan.
+- Managed manifest paths are relative to the **workspace root**, not the JSON file location. Saving rejects paths outside the registered asset inventory, and checks video/audio stream types.
+- The original sources remain unchanged. Imports are copied, hashed and staged before atomic publication. Rendering re-checks hashes and will refuse corrupt or missing managed files. An interrupted import can leave an unreferenced file which a future identical import can adopt.
+- `show` emits a v1 manifest; redirect it to a JSON file inside the workspace to reuse with the original standalone CLI. The standalone `probe`, `validate` and `render` commands still work unchanged.
+- Back up the entire workspace directory (including `pvs.sqlite` and `assets/`) while the application is idle. Treat it as local trusted data; never commit it to version control. Asset deletion, version history and multi-user access are intentionally deferred.
+
 ## Container
 
 ```sh
@@ -52,6 +80,8 @@ mkdir -p workspace
 # Put your project.json and referenced media into workspace/.
 PVS_UID=$(id -u) PVS_GID=$(id -g) docker compose run --rm --build pvs render project.json output.mp4
 ```
+
+For a managed workspace in the mounted directory: `docker compose run --rm --build pvs workspace . init`.
 
 The Alpine-based image runs unprivileged with the project folder mounted. Compose disables container networking. The standalone image defaults to an unprivileged user; set the appropriate user when working with bind mounts.
 
@@ -62,7 +92,7 @@ go test ./...
 go vet ./...
 ```
 
-Integration tests use synthetic color clips and silent audio, and skip when FFmpeg/FFprobe are absent. CI installs FFmpeg and exercises the render path as well as the container build. No real brand assets or media files are committed.
+The workspace uses the pure-Go SQLite driver also used by Ploos Asset Studio. Integration tests use synthetic color clips and silent audio, and skip when FFmpeg/FFprobe are absent. CI installs FFmpeg and exercises the render path as well as the container build. No real brand assets or media files are committed.
 
 ## License
 
