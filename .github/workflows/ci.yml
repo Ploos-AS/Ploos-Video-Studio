@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: go vet ./...
+      - run: go test -v ./...
+      - run: go build -trimpath -o /tmp/pvs ./cmd/pvs
+      - run: /tmp/pvs validate examples/project.json
+      - run: docker build -t pvs:test . && docker run --rm pvs:test --help
