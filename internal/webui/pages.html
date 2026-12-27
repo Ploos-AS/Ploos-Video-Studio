@@ -1,0 +1,67 @@
+{{define "head"}}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{.Title}} · Ploos Video Studio</title><link rel="stylesheet" href="/style.css"></head><body>
+<header class="topbar"><a class="brand" href="/"><span class="brandmark" aria-hidden="true">P</span><span>Ploos <strong>Video Studio</strong></span></a><span class="local"><span class="dot"></span> Local workspace</span></header>
+<main class="shell">{{end}}
+{{define "foot"}}</main></body></html>{{end}}
+{{define "home"}}{{template "head" .}}
+<div class="heading"><div><h1>Media library</h1><p>Import, browse and preview your production assets.</p></div></div>
+{{if .Imported}}<div class="notice" role="status">Imported <strong>{{.Imported}}</strong> into your workspace.</div>{{end}}
+<section class="import-panel" aria-label="Import media">
+  <div><h2>Import media</h2><p>Bring in a video or audio file from your device.</p></div>
+  <form class="upload" action="/import" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{.Token}}">
+    <label class="file-label" for="file">Select a file</label><input type="file" id="file" name="file" accept="video/*,audio/*,.mkv,.mov,.wav,.mp4,.webm,.flac,.m4a,.mp3" required>
+    <button type="submit" class="primary">Import</button>
+  </form>
+</section>
+<div class="workspace">
+<section class="library" aria-label="Media assets">
+  <form class="tools" method="get" action="/"> 
+    <label class="sr-only" for="q">Search media</label><input id="q" name="q" type="search" value="{{.Search}}" placeholder="Search files…">
+    <label class="sr-only" for="kind">Media type</label><select id="kind" name="kind"><option value="all" {{if eq .Kind "all"}}selected{{end}}>All media</option><option value="video" {{if eq .Kind "video"}}selected{{end}}>Video</option><option value="audio" {{if eq .Kind "audio"}}selected{{end}}>Audio</option></select>
+    <button type="submit">Filter</button>
+  </form>
+  <div class="section-head"><h2>Assets</h2><span>{{len .Assets}} items</span></div>
+  {{if .Assets}}<div class="asset-grid">{{range .Assets}}
+    <a class="asset-card" href="/assets/{{.ID}}">
+      <div class="preview">
+        {{if .HasVideo}}<img src="/assets/{{.ID}}/thumbnail" alt="" loading="lazy" width="480" height="270">{{else}}<div class="audio-cover" aria-hidden="true"><span>♪</span></div>{{end}}
+        <span class="duration">{{duration .Media.Format.Duration}}</span>
+      </div>
+      <div class="asset-info"><h3 title="{{.OriginalName}}">{{.OriginalName}}</h3><p>{{dimensions .}} <span>·</span> {{size .SizeBytes}}</p></div>
+    </a>{{end}}
+  </div>{{else}}<div class="empty"><h3>No media found</h3><p>{{if .Search}}Try another filename or filter.{{else if ne .Kind "all"}}Try selecting all media.{{else}}Import your first video or audio file to start building a reusable library.{{end}}</p></div>{{end}}
+</section>
+<aside class="projects">
+  <div class="section-head"><h2>Projects</h2><span>{{len .Projects}}</span></div>
+  {{if .Projects}}<ul class="project-list">{{range .Projects}}<li><a href="/projects/{{.ID}}"><div><strong>{{.Name}}</strong><small>{{.ID}}</small></div><span aria-hidden="true">›</span></a></li>{{end}}</ul>{{else}}<div class="empty compact"><p>No saved projects yet. Save an edit plan using the PVS CLI to see it here.</p></div>{{end}}
+</aside>
+</div>
+{{template "foot" .}}{{end}}
+{{define "asset"}}{{template "head" .}}
+<nav class="breadcrumb"><a href="/">Media library</a><span aria-hidden="true">/</span><span>Asset</span></nav>
+<h1 class="detail-title">{{.Asset.OriginalName}}</h1>
+<div class="details-grid">
+<section class="player">
+{{if .Preview}}{{if .Asset.HasVideo}}<video controls preload="metadata" poster="/assets/{{.Asset.ID}}/thumbnail" src="/assets/{{.Asset.ID}}/media"></video>{{else}}<div class="audio-cover large"><span aria-hidden="true">♪</span><h2>Audio preview</h2><audio controls preload="metadata" src="/assets/{{.Asset.ID}}/media"></audio></div>{{end}}
+{{else}}{{if .Asset.HasVideo}}<img class="still" src="/assets/{{.Asset.ID}}/thumbnail" alt="Video thumbnail">{{end}}<p class="no-preview">Browser playback is not available for this format.</p>{{end}}
+</section>
+<aside class="metadata"><h2>Media details</h2><dl>
+<dt>Type</dt><dd>{{if .Asset.HasVideo}}Video{{else}}Audio{{end}}</dd>
+<dt>Duration</dt><dd>{{duration .Asset.Media.Format.Duration}}</dd>
+<dt>Resolution</dt><dd>{{dimensions .Asset}}</dd>
+<dt>File size</dt><dd>{{size .Asset.SizeBytes}}</dd>
+<dt>Format</dt><dd>{{.Asset.Media.Format.FormatName}}</dd>
+<dt>Workspace path</dt><dd><code>{{.Asset.Path}}</code></dd>
+</dl></aside></div>
+{{template "foot" .}}{{end}}
+{{define "project"}}{{template "head" .}}
+<nav class="breadcrumb"><a href="/">Media library</a><span aria-hidden="true">/</span><span>Project</span></nav>
+<h1 class="detail-title">{{.Project.Manifest.Name}}</h1>
+<div class="project-meta"><span>{{.Project.Manifest.Width}} × {{.Project.Manifest.Height}}</span><span>{{.Project.Manifest.FPS}} fps</span><span>{{projectDuration .Project.Manifest}}</span></div>
+<section class="project-timeline"><div class="section-head"><h2>Clip sequence</h2><span>{{len .Clips}} clips</span></div>
+<ol class="sequence">{{range .Clips}}<li><a href="/assets/{{.Asset.ID}}"><img src="/assets/{{.Asset.ID}}/thumbnail" alt="" loading="lazy"><div><strong>{{.Asset.OriginalName}}</strong><span>Start {{.Start}} · Length {{.Length}}</span></div></a></li>{{end}}</ol>
+<div class="soundtrack"><strong>Soundtrack</strong><span>{{if .Soundtrack}}{{.Soundtrack}}{{else}}Silent export{{end}}</span></div></section>
+<p class="help">This is a read-only preview of the saved edit plan. Use the PVS CLI to update or render the project.</p>
+{{template "foot" .}}{{end}}
+{{define "error"}}{{template "head" .}}<section class="empty error"><h1>Workspace error</h1><p>{{.Error}}</p><a class="button" href="/">Back to media library</a></section>{{template "foot" .}}{{end}}
