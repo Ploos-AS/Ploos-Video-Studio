@@ -7,3 +7,5 @@ dist
 **/*.mov
 **/*.mp3
 **/*.mkv
+workspace
+**/*.sqlite*

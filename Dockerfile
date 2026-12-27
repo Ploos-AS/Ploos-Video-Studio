@@ -1,8 +1,9 @@
-FROM golang:1.23-alpine AS build
+FROM golang:1.26-alpine AS build
 WORKDIR /src
-COPY go.mod ./
+COPY go.mod go.sum ./
 COPY cmd ./cmd
 COPY internal ./internal
+RUN go mod download
 RUN CGO_ENABLED=0 go build -trimpath -o /out/pvs ./cmd/pvs
 
 FROM alpine:3.22

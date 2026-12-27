@@ -5,3 +5,8 @@
 *.wav
 *.mp3
 *.mkv
+/workspace/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm

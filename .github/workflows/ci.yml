@@ -20,3 +20,4 @@ jobs:
       - run: go build -trimpath -o /tmp/pvs ./cmd/pvs
       - run: /tmp/pvs validate examples/project.json
       - run: docker build -t pvs:test . && docker run --rm pvs:test --help
+      - run: /tmp/pvs workspace /tmp/pvs-workspace init && /tmp/pvs workspace /tmp/pvs-workspace assets
