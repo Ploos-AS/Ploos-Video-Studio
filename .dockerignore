@@ -1,0 +1,9 @@
+.git
+.github
+bin
+dist
+**/*.mp4
+**/*.wav
+**/*.mov
+**/*.mp3
+**/*.mkv

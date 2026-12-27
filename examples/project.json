@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "Ploos Commerce — First Cut",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "clips": [
+    {"path": "media/intro.mp4", "start_frame": 0, "frames": 96},
+    {"path": "media/pawsec.mp4", "start_frame": 24, "frames": 144}
+  ],
+  "soundtrack": "media/soundtrack.wav"
+}

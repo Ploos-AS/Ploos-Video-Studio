@@ -1,0 +1,12 @@
+services:
+  pvs:
+    build: .
+    user: "${PVS_UID:-1000}:${PVS_GID:-1000}"
+    working_dir: /workspace
+    volumes:
+      - ./workspace:/workspace
+    network_mode: none
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
