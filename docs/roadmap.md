@@ -54,3 +54,13 @@ All items below are planned, not implemented, unless explicitly marked otherwise
 - Suggested production templates: music visualizer, lyric video, product showcase, character introduction, cinematic slideshow, brand introduction, animated meme, album cover loop, audio spectrum and social commercial.
 - Music structure and lyric alignment are estimates requiring user review. Detailed timeline refinement and OpenTimelineIO/Kdenlive interchange remain part of the original roadmap.
 - Integration targets: Ploos Asset Studio, Character Studio, Mockup Studio and Commerce. No automatic publishing without a separate reviewed workflow.
+
+### M4.1 – AI Director Foundation (planned)
+
+- Structured production brief, music/asset context, scene registry, storyboard and alternative creative concepts.
+- Character and brand constraints, locked scenes, partial regeneration, editable shot order and effect proposals.
+- Provider-neutral Director Core and context builder; validate structured plans against available assets, timing and user constraints before approval/rendering.
+- Record model usage and API costs; preserve original files; no AI service required for basic editing.
+- Acceptance: deterministic mock provider tests, invalid-plan rejection, user approval before rendering, and documentation. No implementation yet.
+
+Next planning milestone: M4.2 – Scene Intelligence & Media Tagging.
