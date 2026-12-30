@@ -151,3 +151,13 @@ Next planning milestone: M6.1 – OpenTimelineIO & External Editor Interchange.
 - Acceptance: test export in a documented Kdenlive version, frame-accurate ordering/trims/duration, audio sync, portable package relocation, missing-media relinking, unsupported-effect reporting and non-destructive import. No implementation yet.
 
 Next planning milestone: M6.2 – Mastering, Quality Assurance & Delivery Profiles.
+
+### M6.2 – Mastering, Quality Assurance & Delivery Profiles (planned)
+
+- High-quality masters, versioned delivery presets, scaling/cropping, color-space conversion, configurable bitrate and frame rate, loudness/true-peak measurement and normalization, thumbnails, checksums and QC reports. Derive delivery versions from masters without overwriting originals.
+- Candidate profiles: 4K and Full HD landscape masters, 2160x3840 vertical master, YouTube 16:9, Shorts/Reels/TikTok 9:16, Pinterest 2:3 and 9:16, Instagram/Facebook 4:5, square and low-resolution preview. Treat dimensions as editable production defaults, not guaranteed platform requirements. Preserve central 2:3 Shorts safe area.
+- Prioritize H.264/AAC; evaluate H.265, AV1, ProRes, DNxHR, FFV1, FLAC and PCM as needed. FFmpeg/FFprobe foundation; verify QSV/VAAPI capabilities on N150 with CPU fallback.
+- QC: decode integrity, codec/dimensions/duration, black/frozen frames, clipping, silence, loudness, A/V sync indicators, safe-area and flash warnings, optional VMAF/SSIM against aligned references. Allow review of intentional effects; automated checks cannot guarantee creative quality or accessibility.
+- Acceptance: test profile conformance, decode integrity, timing, loudness targets, reproducible settings, checksums, QC warnings, hardware fallback and preservation of masters. No implementation yet.
+
+Next planning milestone: M6.3 – Promotional Cuts & Social Media Delivery.
