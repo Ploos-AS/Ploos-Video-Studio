@@ -102,3 +102,13 @@ Next planning milestone: M4.5 – AI-Assisted Production Workflow & Review.
 - Acceptance: mock-provider end-to-end workflow tests, durable state and resume, approval gates, locked-scene preservation, budget enforcement, QC reports and no automatic publication. No implementation yet.
 
 Next planning milestone: M5.1 – Brand Kits & Visual Identity.
+
+### M5.1 – Brand Kits & Visual Identity (planned)
+
+- Configurable multi-brand registry with logos/variants, palettes, licensed fonts, slogans, watermarks, intro/outro assets, animated logos, style rules, character references, CTAs, export defaults, platform placements and AI prompt guidelines.
+- Support versioned portable brand kits, collections, parent/child brands and multiple brand credits per production. Resolve conflicting style rules explicitly and pin kit versions for reproducibility.
+- Initial candidate kits: Ploos Commerce, CatTees, DogTees, DinoTees, FunShirt, FreshTeez, BackSwing, DiveSite, HackShop and Cacotopia. Configurable series associations include PawSec, Stunt Cats, K9 Investigations, Dogs of War, Depressed Doug, Animals Having Human Problems, Unexpected Animal Encounters, Dark Nerdcore, Geek Country, Nordic Depths and BBS Login Screens.
+- Brand registry, kit manager, style engine, logo/font managers, director context builder, validator and portable exporter; use shared versioned schemas with Ploos Mockup Studio, Asset Studio and Character Studio where feasible. No hardcoded brand identities in rendering engine.
+- Acceptance: test kit CRUD, version pinning, import/export, asset validation, multi-brand credits, safe-area placements, missing assets and style conflict handling. Verify font and asset rights separately. No implementation yet.
+
+Next planning milestone: M5.2 – Intro, Outro & Branding Engine.
