@@ -171,3 +171,14 @@ Next planning milestone: M6.3 – Promotional Cuts & Social Media Delivery.
 - Acceptance: test frame-accurate cuts, audio sync, locked scenes, safe-area crops including central 2:3 Shorts area, manual overrides, loop boundaries, render deduplication, metadata exports and publication gates. No implementation yet.
 
 Next planning milestone: M6.4 – Publishing Review & Production Archive.
+
+### M6.4 – Publishing Review & Production Archive (planned)
+
+- Per-platform publishing review, content calendar, approval gates, planned dates, confirmed publication URLs, campaign history, searchable archive and production cost records. Prioritize manual publishing and status registration; no automatic publication.
+- Track draft, production, rendering, technical review, rights review, awaiting approval, approved, scheduled, published, rejected, withdrawn and archived states; keep publication state per delivery variant and require confirmation before marking published.
+- Rights/provenance registry: asset ID, source, model/version, creation date, subscription at creation, commercial-rights review, evidence references, attribution and restrictions. Flag unresolved rights before commercial publication; metadata alone is not proof of rights.
+- Portable versioned production packages containing manifest, project, storyboard, pinned brand kit, permitted assets, audio, subtitles, masters, exports, thumbnails, publishing metadata, license evidence, reports and SHA-256 checksums. Exclude credentials and secrets; validate paths, archive size and integrity; support backup, retention and non-destructive restore.
+- Components: publishing manager, content calendar, approval engine, rights registry, provenance tracker, production archive, backup manager, integrity validator, production analytics and cost tracker.
+- Acceptance: test per-platform status transitions, approval gates, unresolved-rights flags, archive integrity, missing/corrupt assets, secret exclusion, portable restoration on another machine and preservation of original projects. No implementation yet.
+
+This completes the detailed functional roadmap through M6. Next implementation priority: M2.2 – Media Thumbnails & Preview. Validate dependencies, scope and acceptance criteria against the actual code before implementation; update milestone status only after tests and CI verification.
