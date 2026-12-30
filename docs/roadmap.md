@@ -93,3 +93,12 @@ Next planning milestone: M4.4 – AI Provider Gateway & Model Management.
 - Acceptance: mock-provider tests, schema rejection, budget enforcement, bounded retry/fallback, secret redaction and offline operation. No implementation yet.
 
 Next planning milestone: M4.5 – AI-Assisted Production Workflow & Review.
+
+### M4.5 – AI-Assisted Production Workflow & Review (planned)
+
+- Production wizard combining brief, brand/characters/templates, music and media analysis, creative alternatives, storyboard, missing assets, edit plans, preview, approval, master rendering, QC and platform variants.
+- Manual, AI Assisted, Semi-Automatic, Automatic Draft and Batch Production modes; preserve locked scenes, compare alternatives, regenerate individual sequences, version production history and resume interrupted jobs.
+- Estimate AI costs before execution; require approval for external media transfer and final publishing. Technical QC checks missing/corrupt assets, resolution, duration, audio clipping, unintended black frames and potential safe-area violations; human review of creative quality and commercial rights remains required.
+- Acceptance: mock-provider end-to-end workflow tests, durable state and resume, approval gates, locked-scene preservation, budget enforcement, QC reports and no automatic publication. No implementation yet.
+
+Next planning milestone: M5.1 – Brand Kits & Visual Identity.
