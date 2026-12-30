@@ -121,3 +121,13 @@ Next planning milestone: M5.2 – Intro, Outro & Branding Engine.
 - Acceptance: test template reuse, deterministic rendering, alpha compositing, disabled branding, multi-brand credits, missing assets, safe-area placement and timing across export profiles. Validate format compatibility and asset rights. No implementation yet.
 
 Next planning milestone: M5.3 – Campaign Templates & Batch Production.
+
+### M5.3 – Campaign Templates & Batch Production (planned)
+
+- Versioned reusable campaign templates with visual editing, typed text/image/video/audio variables, CSV/JSON batch input, product metadata and mockups, multilingual variants, A/B variants, platform adaptations and generated publication metadata.
+- Candidate templates: product showcase/reveal, collection showcase, character introduction/comedy, animated meme, music/lyric video, music teaser, cinematic trailer, educational short, brand introduction, seasonal campaign, behind the scenes, slideshow and seamless loop.
+- Campaign manager, template registry/editor, variable engine, batch planner, variant generator, render scheduler, metadata generator, validator and archive. Preview and estimate resource/API costs before execution; reuse identical render outputs when safe, preserve per-platform metadata.
+- Future integrations: Ploos Commerce product data, Mockup Studio mockups, Asset Studio graphics and Character Studio references. Pin template and asset versions, validate rights and require publication approval.
+- Acceptance: test typed variable validation, deterministic batch expansion, missing assets, deduplication, isolated job failures, cancellation/resume, resource limits, reproducibility and manual publishing gates. No implementation yet.
+
+Next planning milestone: M5.4 – Ploos Studio Ecosystem Integration.
