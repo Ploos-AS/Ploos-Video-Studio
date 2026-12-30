@@ -131,3 +131,13 @@ Next planning milestone: M5.3 – Campaign Templates & Batch Production.
 - Acceptance: test typed variable validation, deterministic batch expansion, missing assets, deduplication, isolated job failures, cancellation/resume, resource limits, reproducibility and manual publishing gates. No implementation yet.
 
 Next planning milestone: M5.4 – Ploos Studio Ecosystem Integration.
+
+### M5.4 – Ploos Studio Ecosystem Integration (planned)
+
+- Optional integrations with Asset Studio (graphics), Character Studio (character references), Mockup Studio (mockups), Commerce (products/campaigns), Bifrost (AI), Identity (authentication), Portal (navigation) and Deploy (distribution).
+- Shared versioned identifiers and schemas, brand kits, asset provenance and rights metadata, SHA-256 deduplication, cross-service discovery, pinned asset versions and portable project packages. Each application owns its data; standalone PVS operation remains supported.
+- Prefer REST/OpenAPI, JSON Schema and simple authenticated webhooks; optional MCP and OIDC subject to compatibility. Keep SQLite and Docker Compose for local deployment; avoid mandatory shared infrastructure. Validate actual sibling repository APIs before implementation.
+- Example workflow: retrieve character references, brand graphics, product data and mockups; request approved AI proposals; generate storyboard, synchronize music, render branded variants and register approved campaign assets.
+- Acceptance: mock-service contract tests, version compatibility, scoped access, authenticated webhooks, idempotency, deduplication, pinned assets, portable exports, graceful offline/network failure and no unauthorized media transfer. No implementation yet.
+
+Next planning milestone: M6.1 – OpenTimelineIO & External Editor Interchange.
