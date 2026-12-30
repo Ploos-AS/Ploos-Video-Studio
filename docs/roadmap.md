@@ -64,3 +64,12 @@ All items below are planned, not implemented, unless explicitly marked otherwise
 - Acceptance: deterministic mock provider tests, invalid-plan rejection, user approval before rendering, and documentation. No implementation yet.
 
 Next planning milestone: M4.2 – Scene Intelligence & Media Tagging.
+
+### M4.2 – Scene Intelligence & Media Tagging (planned)
+
+- Extract representative keyframes and detect shot boundaries; analyze objects, settings, actions, mood, lighting, color, camera movement and visual quality.
+- Tag registered fictional characters, brands, campaigns and collections with confidence and editable metadata; support semantic media search and persistent analysis caching.
+- Candidate technologies: FFmpeg, PySceneDetect, OpenCLIP/SigLIP, compatible local multimodal models via Ollama, optional approved external providers, SQLite/JSON and sqlite-vec. Validate performance on N150; sample keyframes rather than every frame.
+- Acceptance: test scene extraction, metadata editing, cache invalidation, search and graceful provider failure; do not send media externally without opt-in. No implementation yet.
+
+Next planning milestone: M4.3 – Storyboard & Shot Planning.
