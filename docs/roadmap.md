@@ -141,3 +141,13 @@ Next planning milestone: M5.4 – Ploos Studio Ecosystem Integration.
 - Acceptance: mock-service contract tests, version compatibility, scoped access, authenticated webhooks, idempotency, deduplication, pinned assets, portable exports, graceful offline/network failure and no unauthorized media transfer. No implementation yet.
 
 Next planning milestone: M6.1 – OpenTimelineIO & External Editor Interchange.
+
+### M6.1 – OpenTimelineIO & External Editor Interchange (planned)
+
+- Export and import supported OTIO timelines with clip ordering, frame-accurate trims, timecodes, audio tracks, markers and supported transitions; export subtitles separately where needed. Support portable packages, relative paths, media relinking, proxies and finished-master reimport without overwriting originals.
+- Kdenlive is the primary interoperability test target. Candidate later targets: DaVinci Resolve, Shotcut, Blender VSE, Premiere Pro and Final Cut Pro. Verify actual version-specific support; do not claim universal OTIO compatibility.
+- Formats: OTIO, OTIOZ where supported, native PVS JSON, candidate MLT XML/FCPXML adapters, SRT/VTT/ASS, WAV/FLAC and rendered MP4/MOV. Consider a Python OpenTimelineIO worker behind the Go core.
+- Timeline adapter, compatibility validator, media packager, asset relinker, effect baking and import validator. Report unsupported effects and metadata explicitly; allow approved prerendering, preserve native project fidelity, validate imported paths and archive contents.
+- Acceptance: test export in a documented Kdenlive version, frame-accurate ordering/trims/duration, audio sync, portable package relocation, missing-media relinking, unsupported-effect reporting and non-destructive import. No implementation yet.
+
+Next planning milestone: M6.2 – Mastering, Quality Assurance & Delivery Profiles.
