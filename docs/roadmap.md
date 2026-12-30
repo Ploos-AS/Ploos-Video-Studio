@@ -83,3 +83,13 @@ Next planning milestone: M4.3 – Storyboard & Shot Planning.
 - Acceptance: test schema, asset matching, missing-asset handling, locked-scene preservation, exports and plan conversion. No implementation yet.
 
 Next planning milestone: M4.4 – AI Provider Gateway & Model Management.
+
+### M4.4 – AI Provider Gateway & Model Management (planned)
+
+- Provider-neutral interfaces, model registry, task routing, approved fallback, structured JSON validation, prompt versioning, caching, usage/cost accounting, project budgets, rate limits and bounded retries.
+- Prefer future integration with Bifrost (Ploos AI Gateway) to avoid duplicate provider integrations. Candidate adapters: Ollama, OpenAI, Gemini, Anthropic, Mistral, OpenRouter, OpenAI-compatible endpoints and mandatory mock provider. Verify API access and capabilities independently of consumer subscriptions.
+- Route LLM, vision, embeddings and speech-to-text tasks by capability; support Offline, Economy, Balanced, Quality and Custom profiles.
+- Secure credentials outside repository and project exports; require explicit approval before external media transfer; enforce budgets and provider allowlists. Basic editing/rendering must work offline without credentials.
+- Acceptance: mock-provider tests, schema rejection, budget enforcement, bounded retry/fallback, secret redaction and offline operation. No implementation yet.
+
+Next planning milestone: M4.5 – AI-Assisted Production Workflow & Review.
