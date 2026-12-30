@@ -161,3 +161,13 @@ Next planning milestone: M6.2 – Mastering, Quality Assurance & Delivery Profil
 - Acceptance: test profile conformance, decode integrity, timing, loudness targets, reproducible settings, checksums, QC warnings, hardware fallback and preservation of masters. No implementation yet.
 
 Next planning milestone: M6.3 – Promotional Cuts & Social Media Delivery.
+
+### M6.3 – Promotional Cuts & Social Media Delivery (planned)
+
+- Derive editable promotional cuts from master productions using music sections, visual highlights, hooks, smart reframing, subject tracking, captions, branding, seamless loops and A/B variants. Preserve locked scenes and audio synchronization; allow manual correction of highlight and crop proposals.
+- Configurable duration presets: micro teaser 5–10s, music hook 10–15s, loop 5–15s, product teaser 10–20s, character short/music highlight 15–30s, standard short 30–60s, extended short 60–180s, trailer 30–90s and behind the scenes 30–120s. These are production defaults, not verified platform limits.
+- YouTube and Pinterest are equal primary channels; Instagram, TikTok and Facebook supplementary; Ko-fi for fan/behind-the-scenes content. Generate editable titles, descriptions, hashtags, covers and delivery packages; require actual source material for behind-the-scenes claims and manual publication approval.
+- Components: highlight detector, hook generator, smart reframing engine, promo cut planner, loop engine, variant generator, social metadata generator, cover generator and delivery packager. Reuse identical render outputs where safe; preserve provenance to master and profile versions.
+- Acceptance: test frame-accurate cuts, audio sync, locked scenes, safe-area crops including central 2:3 Shorts area, manual overrides, loop boundaries, render deduplication, metadata exports and publication gates. No implementation yet.
+
+Next planning milestone: M6.4 – Publishing Review & Production Archive.
