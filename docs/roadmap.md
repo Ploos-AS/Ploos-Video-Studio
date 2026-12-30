@@ -20,3 +20,37 @@
 ## First production case
 
 Ploos Commerce universe introduction: PIX, PawSec, and future brand footage from Cacotopia, HackShop and FreshTeez. Store source clips and user-supplied soundtrack locally; create multiple edit plans from the same asset collection. No production footage or credentials belong in the public repository.
+
+## Detailed implementation backlog
+
+All items below are planned, not implemented, unless explicitly marked otherwise. Existing milestone 1 and the implemented workspace foundation (M2.1) remain unchanged. Dependencies and technical choices are subject to validation.
+
+| ID | Milestone | Scope | Status |
+|---|---|---|---|
+| M2.1 | Workspace foundation | SQLite, content-addressed media, saved projects | Implemented |
+| M2.2 | Media Thumbnails & Preview | FFmpeg JPEG thumbnails, aspect-preserving 320px bounds, SHA-256 cache, CLI generation/regeneration, tests | Planned |
+| M2.3 | Local Web UI Foundation | Go HTTP server, responsive dark UI, dashboard, media import, REST API, configurable port, Compose and API tests | Planned |
+| M2.4 | Visual Media Library & Asset Management | Grid/list, playback, drag-and-drop batch import, search/filter/sort, collections, character/brand/campaign tags, metadata, deduplication, reference-safe deletion, disk usage | Planned |
+| M2.5 | Visual Project Editor | Project CRUD/duplication, ordered clips, frame trimming, soundtrack, waveform, preview, autosave/history, validation, safe-area guides | Planned |
+| M2.6 | Rendering Engine & Job Queue | Persistent SQLite queue, background jobs, progress/ETA, priority, cancellation/retry, restart recovery, logs, batch/proxy renders, resource limits, cleanup; CPU fallback and optional QSV/VAAPI, later NVENC/AMF | Planned |
+| M2.7 | Export Profiles & Output Library | Editable presets, batch exports from master project, naming, output library, covers, safe areas, JSON metadata, publication status and manual links | Planned |
+| M3.1 | Audio Analysis & Beat Detection | Local Python worker (librosa/NumPy/SciPy), FFmpeg decode, BPM/onsets/beats, dynamics, silence, tempo changes, waveform, editable beat grid, cached versioned JSON | Planned |
+| M3.2 | Music Structure & Section Detection | Repetition, energy, instrumental/vocal estimates, intro/verse/chorus/bridge/outro markers, confidence, manual correction, lyric import and alignment | Planned |
+| M3.3 | Automatic Beat-Synchronized Editing | Deterministic seeded plans, beat/section-aware cuts, pacing, clip selection, repetition limits, locked clips, alternative plans and partial regeneration | Planned |
+| M3.4 | Transitions & Visual Effects Engine | FFmpeg filter graphs, cuts/fades/wipes/zoom/glitch, color/LUT, grain, CRT/VHS, speed changes, beat effects, style presets; preserve timing and limit flashing | Planned |
+| M3.5 | Image Scenes & Motion Graphics | PNG/JPEG/WebP/SVG, transparency, still scenes, pan/zoom/rotation, logos/text, layers, keyframes, waveform/spectrum, reusable templates and studio integrations | Planned |
+| M3.6 | Multi-Track Audio & Sound Design | Music/dialogue/voiceover/SFX/ambience/source/branding tracks, gain/mute/solo, trim/fades/ducking, EQ/compression/limiting, LUFS, clipping checks, preview, reversible mix | Planned |
+| M3.7 | Subtitle & Lyric Video Engine | Local whisper.cpp candidate, editable timing, word/sentence captions, lyric alignment, karaoke/kinetic typography, multilingual tracks, fonts/styles, SRT/VTT/ASS, burned-in or sidecar export | Planned |
+| M4.1 | AI Director Foundation | Structured scene/music/brand metadata, editable constraint-validated proposals, preview and approval; provider-neutral adapters | Planned |
+
+### Cross-cutting acceptance criteria
+
+- Local-first, non-destructive, no external service required for basic editing; preserve original soundtrack and source files.
+- Add tests and documentation for each milestone; verify CI and container behavior before marking implemented.
+- Target Intel N150 local deployment, with browser access from Chromebook and Ubuntu. Verify hardware acceleration rather than assume support. Keep local web access restricted to trusted users; add appropriate access controls before network exposure.
+- Export presets: 1920x1080 (16:9), 1080x1920 (9:16), 1000x1500 (2:3), 1080x1350 (4:5), 1080x1080 (1:1). YouTube and Pinterest are primary channels; Instagram, TikTok, Facebook and Ko-fi are additional destinations. Keep essential Shorts artwork within the central 2:3 safe area.
+- Audio: proposed 48 kHz internal processing and AAC video export; accept 44.1 kHz mono 16-bit PCM voice recordings; WAV/FLAC masters. Preserve original audio by default.
+- Suggested editing profiles: Beat Cut, Cinematic, High Energy, Storytelling, Music Structure, Hybrid and Custom; style presets include Dark Nerdcore, Retro Computing, Geek Country, Cacotopia, PawSec, Nordic Depths and Premium Commercial.
+- Suggested production templates: music visualizer, lyric video, product showcase, character introduction, cinematic slideshow, brand introduction, animated meme, album cover loop, audio spectrum and social commercial.
+- Music structure and lyric alignment are estimates requiring user review. Detailed timeline refinement and OpenTimelineIO/Kdenlive interchange remain part of the original roadmap.
+- Integration targets: Ploos Asset Studio, Character Studio, Mockup Studio and Commerce. No automatic publishing without a separate reviewed workflow.
