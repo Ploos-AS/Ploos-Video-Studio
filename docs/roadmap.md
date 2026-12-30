@@ -73,3 +73,13 @@ Next planning milestone: M4.2 – Scene Intelligence & Media Tagging.
 - Acceptance: test scene extraction, metadata editing, cache invalidation, search and graceful provider failure; do not send media externally without opt-in. No implementation yet.
 
 Next planning milestone: M4.3 – Storyboard & Shot Planning.
+
+### M4.3 – Storyboard & Shot Planning (planned)
+
+- Generate editable storyboards from production briefs, lyrics and music sections; describe shots, duration, characters, setting, action, mood, camera and continuity constraints.
+- Match existing assets first; identify missing footage and propose provider-specific or generic image/video prompts (Gemini, Midjourney, NightCafe, Ideogram, GPT Image, Sora). Prompt export does not imply direct generation integration.
+- Support narrative, performance, abstract, commercial, comedy, cinematic, documentary and hybrid modes; alternative concepts, thumbnails, drag-and-drop ordering, locked scenes and partial regeneration.
+- Export JSON, Markdown and PDF; convert approved storyboards into validated edit plans. Require user review of missing assets and continuity estimates.
+- Acceptance: test schema, asset matching, missing-asset handling, locked-scene preservation, exports and plan conversion. No implementation yet.
+
+Next planning milestone: M4.4 – AI Provider Gateway & Model Management.
