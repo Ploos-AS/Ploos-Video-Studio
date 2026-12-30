@@ -112,3 +112,12 @@ Next planning milestone: M5.1 – Brand Kits & Visual Identity.
 - Acceptance: test kit CRUD, version pinning, import/export, asset validation, multi-brand credits, safe-area placements, missing assets and style conflict handling. Verify font and asset rights separately. No implementation yet.
 
 Next planning milestone: M5.2 – Intro, Outro & Branding Engine.
+
+### M5.2 – Intro, Outro & Branding Engine (planned)
+
+- Reusable intro/outro templates, animated logos, watermarks, URLs, CTAs, product overlays, lower thirds, character introductions, credits and audio branding; configurable duration, position, opacity and animation timing.
+- Branding profiles: Invisible, Minimal, Standard, Cinematic, Commercial, Music Video, Character and Custom. Platform-specific defaults are editable; support multiple brand credits and per-production overrides.
+- FFmpeg-based compositing with transparent PNG, SVG rasterization and alpha-capable video where supported; keyframe animations, template registry, preview and safe-area validation. Preserve original media and music synchronization; explicitly account for intro/outro duration and audio mixing.
+- Acceptance: test template reuse, deterministic rendering, alpha compositing, disabled branding, multi-brand credits, missing assets, safe-area placement and timing across export profiles. Validate format compatibility and asset rights. No implementation yet.
+
+Next planning milestone: M5.3 – Campaign Templates & Batch Production.
