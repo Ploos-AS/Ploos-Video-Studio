@@ -42,6 +42,7 @@ All items below are planned, not implemented, unless explicitly marked otherwise
 | M3.6 | Multi-Track Audio & Sound Design | Music/dialogue/voiceover/SFX/ambience/source/branding tracks, gain/mute/solo, trim/fades/ducking, EQ/compression/limiting, LUFS, clipping checks, preview, reversible mix | Planned |
 | M3.7 | Subtitle & Lyric Video Engine | Local whisper.cpp candidate, editable timing, word/sentence captions, lyric alignment, karaoke/kinetic typography, multilingual tracks, fonts/styles, SRT/VTT/ASS, burned-in or sidecar export | Planned |
 | M4.1 | AI Director Foundation | Structured scene/music/brand metadata, editable constraint-validated proposals, preview and approval; provider-neutral adapters | Planned |
+| M3.8 | Music Visualizer Engine | One-click cover + audio rendering, continuous motion, waveforms, brand templates, landscape/portrait and batch exports | Planned (high priority) |
 
 ### Cross-cutting acceptance criteria
 
@@ -54,6 +55,34 @@ All items below are planned, not implemented, unless explicitly marked otherwise
 - Suggested production templates: music visualizer, lyric video, product showcase, character introduction, cinematic slideshow, brand introduction, animated meme, album cover loop, audio spectrum and social commercial.
 - Music structure and lyric alignment are estimates requiring user review. Detailed timeline refinement and OpenTimelineIO/Kdenlive interchange remain part of the original roadmap.
 - Integration targets: Ploos Asset Studio, Character Studio, Mockup Studio and Commerce. No automatic publishing without a separate reviewed workflow.
+
+### M3.8 – Music Visualizer Engine (planned, high priority)
+
+Dedicated one-click music video workflow building on M2.6–M2.7, M3.5, M3.7 and M5.1–M5.3; reuse shared rendering and brand components rather than duplicate them. Target local FFmpeg rendering in Docker on Intel N150, with no required external APIs.
+
+| ID | Scope | Priority |
+|---|---|---|
+| MV-001 | WAV, MP3 and FLAC import | High |
+| MV-002 | Cover image import | High |
+| MV-003 | Automatic duration from audio | High |
+| MV-004 | Continuous Ken Burns pan/zoom throughout track | High |
+| MV-005 | Animated waveform/spectrum | High |
+| MV-006 | Optional animated dust and light particles | Medium |
+| MV-007 | Smooth fades | High |
+| MV-008 | Logos and configurable brand profiles | High |
+| MV-009 | YouTube 1920x1080 export | High |
+| MV-010 | Vertical 1080x1920 export with safe-area checks | High |
+| MV-011 | Lyrics and SRT/LRC import | Medium |
+| MV-012 | Optional automatic lyric alignment with manual review | Medium |
+| MV-013 | Versioned reusable visualizer templates | High |
+| MV-014 | Batch music video production | High |
+| MV-015 | Editable promotional clips | Medium |
+| MV-016 | Optional Intel Quick Sync acceleration, verified on target hardware; CPU fallback | High |
+
+- Initial configurable profiles: Faithwood Country (warm colors, gentle motion, golden light), Ploos Commerce Geek Country, Nerdcore, Dark Nerdcore and Generic/Custom. Keep titles and logos inside safe areas during motion; avoid hardcoded brands.
+- MVP: import one cover and one audio file (including Suno exports), select profile, preview and Generate Video. Produce full-length 1920x1080 H.264/AAC MP4 at 30 fps by default, preserving soundtrack timing and source files. No Canva dependency. Effects are optional; continuous motion must not stop after the introduction.
+- First validation case: Faithwood Country – God Still Knows My Name, using locally supplied assets; do not commit production media.
+- Acceptance: test audio-derived duration, continuous motion across the full track, A/V sync, aspect ratio, safe areas, optional effects, reproducible templates, offline rendering and CPU fallback. Validate QSV separately; batch and lyric alignment may follow the MVP. Manual publication review remains required. No implementation yet.
 
 ### M4.1 – AI Director Foundation (planned)
 
